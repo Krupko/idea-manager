@@ -18,6 +18,7 @@ interface ColumnProps {
   onEditColumn: (column: ColumnType) => void;
   onDeleteColumn: (column: ColumnType) => void;
   isDraggingActive: boolean;
+  canEdit: boolean;
 }
 export const ColumnComponent = ({
   column,
@@ -33,6 +34,7 @@ export const ColumnComponent = ({
   onEditColumn,
   onDeleteColumn,
   isDraggingActive,
+  canEdit,
 }: ColumnProps) => {
   const [isOver, setIsOver] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -81,45 +83,47 @@ export const ColumnComponent = ({
       <div className='column-header'>
         <h3>{column.title}</h3>
 
-        <div className='column-menu-wrapper' ref={menuRef}>
-          <button
-            className='column-button'
-            type='button'
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <EllipsisVertical size={20} />
-          </button>
+        {canEdit && (
+          <div className='column-menu-wrapper' ref={menuRef}>
+            <button
+              className='column-button'
+              type='button'
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <EllipsisVertical size={20} />
+            </button>
 
-          {isMenuOpen && (
-            <div className='column-dropdown'>
-              <button
-                className='column-dropdown__item'
-                type='button'
-                onClick={() => {
-                  onEditColumn(column);
-                  setIsMenuOpen(false);
-                }}
-              >
-                <Pencil size={14} />
-                <span>Редактировать</span>
-              </button>
-
-              {isEmpty && (
+            {isMenuOpen && (
+              <div className='column-dropdown'>
                 <button
-                  className='column-dropdown__item column-dropdown__item--danger'
+                  className='column-dropdown__item'
                   type='button'
                   onClick={() => {
-                    onDeleteColumn(column);
+                    onEditColumn(column);
                     setIsMenuOpen(false);
                   }}
                 >
-                  <Trash2 size={14} />
-                  <span>Удалить</span>
+                  <Pencil size={14} />
+                  <span>Редактировать</span>
                 </button>
-              )}
-            </div>
-          )}
-        </div>
+
+                {isEmpty && (
+                  <button
+                    className='column-dropdown__item column-dropdown__item--danger'
+                    type='button'
+                    onClick={() => {
+                      onDeleteColumn(column);
+                      setIsMenuOpen(false);
+                    }}
+                  >
+                    <Trash2 size={14} />
+                    <span>Удалить</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className='column-tasks'>
@@ -135,6 +139,7 @@ export const ColumnComponent = ({
             onEditClick={onEditClick}
             onDeleteClick={onDeleteClick}
             onTogglePause={onTogglePause}
+            canEdit={canEdit}
           />
         ))}
         {isEmpty && (
@@ -146,10 +151,12 @@ export const ColumnComponent = ({
         )}
       </div>
 
-      <button className='column-add' type='button' onClick={() => onAddTask(column.id)}>
-        <Plus size={20} />
-        <span>Добавить задачу</span>
-      </button>
+      {canEdit && (
+        <button className='column-add' type='button' onClick={() => onAddTask(column.id)}>
+          <Plus size={20} />
+          <span>Добавить задачу</span>
+        </button>
+      )}
     </div>
   );
 };

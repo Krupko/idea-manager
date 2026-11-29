@@ -38,7 +38,17 @@ export const NavPanel = () => {
         setLoading(false);
       }
     };
-    loadBoards();
+    void loadBoards();
+
+    const channel = supabase
+      .channel('nev_members_chages')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'board_members' }, () => {
+        void loadBoards();
+      })
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   useEffect(() => {

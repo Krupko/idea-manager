@@ -1,6 +1,8 @@
 import './Board.scss';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
+import { getBoardMembers } from '@/lib/repositories/board_members.repository.ts';
 import { Column } from '../Column/Column.tsx';
 import type { Column as ColumnType, Task } from '../types.ts';
 import { TaskModal } from '../TaskModal/TaskModal.tsx';
@@ -20,6 +22,7 @@ import { getBoardWithRelations, toggleTaskPause } from '@/lib/repositories/tasks
 
 export const Board = () => {
   const { boardId } = useParams<{ boardId: string }>();
+  const { user } = useAuth();
   const [columns, setColumns] = useState<ColumnType[]>([]);
   const [loading, setLoading] = useState(true);
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
@@ -33,6 +36,8 @@ export const Board = () => {
   const [isSectionModalOpen, setIsSectionModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<ColumnType | null>(null);
   const [deletingColumn, setDeletingColumn] = useState<ColumnType | null>(null);
+  const [userRole, setUserRole] = useState<'owner' | 'editor' | 'viewer' | null>(null);
+  const canEdit = userRole === 'owner' || userRole === 'editor';
 
   const loadBoard = useCallback(async () => {
     if (!boardId) return;
@@ -59,10 +64,15 @@ export const Board = () => {
       }));
 
       setColumns(columnsWithTasks);
+
+      const members = await getBoardMembers(boardId);
+      const myMember = members.find((m) => m.user_id === user?.id);
+      const role = myMember ? myMember.role : null;
+      setUserRole(role);
     } catch (err) {
       console.error('Ошибка загрузки доски:', err);
     }
-  }, [boardId]);
+  }, [boardId, user?.id]);
 
   // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
   useEffect(() => {
@@ -92,7 +102,6 @@ export const Board = () => {
         setColumns((prev) => {
           let currentColumnId: string | null = null;
           let existingTask: Task | null = null;
-
           for (const col of prev) {
             const found = col.tasks.find((t) => t.id === updated.id);
             if (found) {
@@ -546,6 +555,7 @@ export const Board = () => {
         }}
         onDeleteColumn={(col) => setDeletingColumn(col)}
         isDraggingActive={draggedTaskId !== null}
+        canEdit={canEdit}
       />
     ));
   }, [
@@ -560,6 +570,7 @@ export const Board = () => {
     justMovedTaskId,
     handleTogglePause,
     draggedTaskId,
+    canEdit,
   ]);
 
   if (loading) {
@@ -569,22 +580,26 @@ export const Board = () => {
   return (
     <div className='board'>
       <div className='board__header'>
-        <button
-          onClick={() => {
-            setEditingColumn(null);
-            setIsSectionModalOpen(true);
-          }}
-          className='add-button'
-          type='button'
-        >
-          <LayoutList size={18} />
-          <span>Add Section</span>
-        </button>
+        {canEdit && (
+          <button
+            onClick={() => {
+              setEditingColumn(null);
+              setIsSectionModalOpen(true);
+            }}
+            className='add-button'
+            type='button'
+          >
+            <LayoutList size={18} />
+            <span>Add Section</span>
+          </button>
+        )}
 
-        <button className='board__share-btn' onClick={() => setIsShareModalOpen(true)}>
-          <UserPlus size={20} />
-          <span>Поделиться</span>
-        </button>
+        {userRole === 'owner' && (
+          <button className='board__share-btn' onClick={() => setIsShareModalOpen(true)}>
+            <UserPlus size={20} />
+            <span>Поделиться</span>
+          </button>
+        )}
       </div>
 
       <div className='board-columns'>{columnsElements}</div>
