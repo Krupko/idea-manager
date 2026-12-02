@@ -17,7 +17,7 @@
   }
 
   &__content {
-    animation: slide-up 0.5s ease;
+    animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     background: #2a2a2a;
     border-radius: 12px;
     max-height: 90vh;

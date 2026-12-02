@@ -33,8 +33,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   // функция регистрации
   const signUp = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signUp({ email, password }); // запрос в supabase
-    return { error: error?.message ?? null }; // возврат монтировании или null
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/`,
+      },
+    }); // запрос в supabase
+
+    if (error) return { error: error.message };
+    return { error: null, needsConfirmation: !data.session }; // возврат монтировании или null
   };
 
   // функция входа

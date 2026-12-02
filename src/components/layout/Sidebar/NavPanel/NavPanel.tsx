@@ -12,6 +12,7 @@ import { BoardModal } from '@/components/board/BoardModal/BoardModal';
 import { ConfirmModal } from '@/components/board/ConfirmModal/ConfirmModal';
 import { supabase } from '@/lib/supabase';
 import './NavPanel.scss';
+import { Skeleton } from '@/components/ui/Skeleton/Skeleton';
 
 export const NavPanel = () => {
   const [boards, setBoards] = useState<DbBoard[]>([]);
@@ -154,11 +155,19 @@ export const NavPanel = () => {
     );
   }
 
-  if (error) {
+  if (loading) {
     return (
       <aside className='nav-panel'>
         <div className='nav-panel__logo'>Idea-manager</div>
         <div className='nav-panel__error'>{error}</div>
+        <div className='nav-panel__list' style={{ padding: '16px' }}>
+          {[...Array(4)].map((_, i) => (
+            <div key={i} style={{ marginBottom: '16px' }}>
+              <Skeleton width={140} height={16} style={{ marginBottom: '8px' }} />
+              <Skeleton width={100} height={12} />
+            </div>
+          ))}
+        </div>
       </aside>
     );
   }

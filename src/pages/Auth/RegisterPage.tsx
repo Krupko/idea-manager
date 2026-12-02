@@ -30,10 +30,15 @@ export const RegisterPage = () => {
   } = useForm<RegisterFormData>({ resolver: zodResolver(registerShema) });
 
   const onSubmit = async (data: RegisterFormData) => {
-    const { error } = await signUp(data.email, data.password);
+    const { error, needsConfirmation } = await signUp(data.email, data.password);
 
     if (error) {
       setError('root', { message: error });
+      return;
+    }
+
+    if (needsConfirmation) {
+      navigate('/check-email');
       return;
     }
 

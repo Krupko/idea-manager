@@ -5,7 +5,10 @@ export interface AuthContextType {
   user: User | null; // Текущий пользователь
   session: Session | null; // Текущая сессия (JWT)
   loading: boolean; // Идет ли загрузка
-  signUp: (email: string, password: string) => Promise<{ error: string | null }>; // Регистрация
+  signUp: (
+    email: string,
+    password: string
+  ) => Promise<{ error: string | null; needsConfirmation?: boolean }>; // Регистрация
   signIn: (email: string, password: string) => Promise<{ error: string | null }>; // Вход
   signOut: () => Promise<void>;
 }

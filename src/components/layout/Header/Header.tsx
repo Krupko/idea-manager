@@ -2,8 +2,9 @@ import './Header.scss';
 import { Codepen } from '@/components/ui/Icon/Codepen';
 import { Github } from '@/components/ui/Icon/Github';
 import { Shape } from '@/components/ui/Icon/Shape';
-import { useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { UserMenu } from './userMenu/UserMenu';
+import type { ReactNode } from 'react';
 
 interface HeaderIcon {
   id: string;
@@ -17,17 +18,23 @@ const headerIcon: HeaderIcon[] = [
 ];
 
 export const Header = () => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchQuery = searchParams.get('search') || '';
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.trim()) {
+      setSearchParams({ search: value });
+    } else {
+      setSearchParams({});
+    }
+  };
 
   return (
     <header className='header'>
       <div className='search'>
-        <input
-          type='text'
-          placeholder='Search'
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+        <input type='text' placeholder='Search' value={searchQuery} onChange={handleSearchChange} />
       </div>
 
       <div className='header-wrap-icons'>

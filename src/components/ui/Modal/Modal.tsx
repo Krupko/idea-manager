@@ -39,7 +39,9 @@ export const Modal = ({ isOpen, onClose, children }: ModalProps) => {
   return createPortal(
     <div className='modal'>
       <div className='modal__overlay' onClick={onClose} />
-      <div className='modal__content'>{children}</div>
+      <div className='modal__content' role='dialig' aria-modal='true'>
+        {children}
+      </div>
     </div>,
     document.body
   );

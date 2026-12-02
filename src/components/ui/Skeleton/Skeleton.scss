@@ -1,0 +1,21 @@
+.skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  background: #374151; // Темно-серый цвет (под цвет фона карточек)
+  display: block;
+
+  // ✅ Анимация пульсации: плавно меняет прозрачность,
+  // чтобы казалось, что контент "дышит" и загружается.
+  @keyframes skeleton-pulse {
+    0% {
+      opacity: 0.6;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0.6;
+    }
+  }
+}

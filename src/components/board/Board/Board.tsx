@@ -1,6 +1,6 @@
 import './Board.scss';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState, useCallback, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { getBoardMembers } from '@/lib/repositories/board_members.repository.ts';
 import { Column } from '../Column/Column.tsx';
@@ -19,9 +19,12 @@ import { LayoutList, UserPlus } from 'lucide-react';
 import { AddSectionModal } from '../AddSectionModal/AddSectionModal.tsx';
 import { createColumn, updateColumn, deleteColumn } from '@/lib/repositories/columns.repository.ts';
 import { getBoardWithRelations, toggleTaskPause } from '@/lib/repositories/tasks.repository.ts';
+import { Skeleton } from '@/components/ui/Skeleton/Skeleton.tsx';
 
 export const Board = () => {
   const { boardId } = useParams<{ boardId: string }>();
+  const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get('search')?.toLowerCase() || '';
   const { user } = useAuth();
   const [columns, setColumns] = useState<ColumnType[]>([]);
   const [loading, setLoading] = useState(true);
@@ -536,28 +539,38 @@ export const Board = () => {
 
   // Мемоизация колонок.
   const columnsElements = useMemo(() => {
-    return columns.map((column) => (
-      <Column
-        key={column.id}
-        column={column}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-        onDrop={handleDrop}
-        onTaskDrop={handleTaskDrop}
-        onAddTask={handleAddTask}
-        onEditClick={handleEditTask}
-        onDeleteClick={handleDeleteClick}
-        justMovedTaskId={justMovedTaskId}
-        onTogglePause={handleTogglePause}
-        onEditColumn={(col) => {
-          setEditingColumn(col);
-          setIsSectionModalOpen(true);
-        }}
-        onDeleteColumn={(col) => setDeletingColumn(col)}
-        isDraggingActive={draggedTaskId !== null}
-        canEdit={canEdit}
-      />
-    ));
+    return columns.map((column) => {
+      const filteredTasks = searchQuery
+        ? column.tasks.filter(
+            (t) =>
+              t.title.toLowerCase().includes(searchQuery) ||
+              t.description?.toLowerCase().includes(searchQuery)
+          )
+        : column.tasks;
+
+      return (
+        <Column
+          key={column.id}
+          column={{ ...column, tasks: filteredTasks }}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+          onDrop={handleDrop}
+          onTaskDrop={handleTaskDrop}
+          onAddTask={handleAddTask}
+          onEditClick={handleEditTask}
+          onDeleteClick={handleDeleteClick}
+          justMovedTaskId={justMovedTaskId}
+          onTogglePause={handleTogglePause}
+          onEditColumn={(col) => {
+            setEditingColumn(col);
+            setIsSectionModalOpen(true);
+          }}
+          onDeleteColumn={(col) => setDeletingColumn(col)}
+          isDraggingActive={draggedTaskId !== null}
+          canEdit={canEdit}
+        />
+      );
+    });
   }, [
     columns,
     handleDragStart,
@@ -571,10 +584,54 @@ export const Board = () => {
     handleTogglePause,
     draggedTaskId,
     canEdit,
+    searchQuery,
   ]);
 
   if (loading) {
-    return <div style={{ padding: '20px', color: '#fff' }}>Загрузка доски...</div>;
+    return (
+      <div className='board' style={{ padding: '20px', pointerEvents: 'none' }}>
+        <div
+          className='board__header'
+          style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between' }}
+        >
+          <Skeleton width={130} height={40} />
+          <Skeleton width={120} height={40} />
+        </div>
+
+        <div className='board__column' style={{ display: 'flex', gap: '20px', height: '100%' }}>
+          {[...Array(4)].map((_, colIndex) => (
+            <div
+              key={colIndex}
+              className='column'
+              style={{ flex: 1, padding: '20px', background: '#313237', borderRadius: '5px' }}
+            >
+              <Skeleton width={100} height={24} className='mb-4' style={{ marginBottom: '20px' }} />
+
+              {[...Array(3)].map((_, cardIndex) => (
+                <div
+                  key={cardIndex}
+                  style={{
+                    background: '#464646',
+                    padding: '20px',
+                    borderRadius: '5px',
+                    marginBottom: '10px',
+                    width: '100%',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  <Skeleton width={60} height={14} style={{ marginBottom: '15px' }} />
+                  <Skeleton width='80%' height={20} style={{ marginBottom: '15px' }} />
+                  <div style={{ display: 'flex', gap: '5px' }}>
+                    <Skeleton width={30} height={5} />
+                    <Skeleton width={30} height={5} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   }
 
   return (
