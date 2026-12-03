@@ -79,13 +79,15 @@ export const Board = () => {
 
   // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
   useEffect(() => {
+    if (!user) return;
+
     const init = async () => {
       setLoading(true);
       await loadBoard();
       setLoading(false);
     };
     void init();
-  }, [boardId, loadBoard]);
+  }, [boardId, loadBoard, user]);
 
   const handleTaskChange = useCallback(
     (payload: RealtimeTaskPayload) => {

@@ -2,12 +2,28 @@ import { useState, useEffect, type ReactNode } from 'react';
 import { supabase } from '@/lib/supabase';
 import { AuthContext, type AuthContextType } from './AuthContext';
 import type { User, Session } from '@supabase/supabase-js';
+import type { DbProfile } from '@/types/db';
 
 // Провайдер - оборачивает все приложение
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null); // Состояние -  пользователь
   const [session, setSession] = useState<Session | null>(null); // Состояние - сессия
+  const [profile, setProfile] = useState<DbProfile | null>(null);
   const [loading, setLoading] = useState(true); // Состояние загрузка(true - пока проверяем сессию при старте)
+
+  const loadProfile = async (userId: string) => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Ошибка загзузки профиля:', error.message);
+      return;
+    }
+    setProfile(data as DbProfile | null);
+  };
 
   // useEffect - при монтировании проверка сессии + подписка на изменения
   useEffect(() => {
@@ -17,6 +33,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       .then(({ data: { session } }) => {
         setSession(session); // сохраняем сессию
         setUser(session?.user ?? null); // сохраняем пользователя или (null)
+
+        if (session?.user) {
+          void loadProfile(session.user.id);
+        } else {
+          setProfile(null);
+        }
         setLoading(false); // загрузка завершина
       })
       .catch(() => setLoading(false));
@@ -27,6 +49,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session); // обновление сессии
       setUser(session?.user ?? null); // обновление пользователя
+
+      if (session?.user) {
+        void loadProfile(session.user.id);
+      } else {
+        setProfile(null);
+      }
     });
     return () => subscription.unsubscribe(); // отписка при размонтировании
   }, []);
@@ -61,6 +89,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const value: AuthContextType = {
     user,
     session,
+    profile,
     loading,
     signUp,
     signIn,

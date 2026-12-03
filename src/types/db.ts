@@ -61,3 +61,11 @@ export interface DbBoardMember {
   role: 'owner' | 'editor' | 'viewer';
   created_at: string;
 }
+
+export interface DbProfile {
+  id: string;
+  email: string;
+  name: string | null;
+  avatar_url: string | null;
+  created_at: string;
+}

@@ -1,9 +1,11 @@
 import { createContext } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
+import type { DbProfile } from '@/types/db';
 
 export interface AuthContextType {
   user: User | null; // Текущий пользователь
   session: Session | null; // Текущая сессия (JWT)
+  profile: DbProfile | null;
   loading: boolean; // Идет ли загрузка
   signUp: (
     email: string,

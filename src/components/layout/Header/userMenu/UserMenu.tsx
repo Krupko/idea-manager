@@ -4,7 +4,7 @@ import { LogOut, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export const UserMenu = () => {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false); // Состояние меню, открыто ли...
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -46,9 +46,9 @@ export const UserMenu = () => {
         aria-expanded={isOpen}
         aria-haspopup='menu'
       >
-        <span className='user-menu__email'>{user.email}</span>
+        <span className='user-menu__email'>{profile?.name || user.email}</span>
         <div className='user-menu__avatar'>
-          <img src='/avatar.png' alt='Аватар' width='35' height='35' />
+          <img src={profile?.avatar_url || '/avatar.png'} alt='Аватар' width='35' height='35' />
         </div>
       </button>
 
