@@ -19,6 +19,9 @@ const CheckEmailPage = lazy(() =>
 const Board = lazy(() =>
   import('@/components/board/Board/Board').then((m) => ({ default: m.Board }))
 );
+const ProfilePage = lazy(() =>
+  import('@/pages/Profile/ProfilePage').then((m) => ({ default: m.ProfilePage }))
+);
 
 const PageLoader = () => (
   <div style={{ padding: '40px', height: '100vh', background: '#1e1e1e' }}>
@@ -56,6 +59,17 @@ function App() {
                 <PrivateRoute>
                   <Layout>
                     <Board />
+                  </Layout>
+                </PrivateRoute>
+              }
+            />
+
+            <Route
+              path='/profile'
+              element={
+                <PrivateRoute>
+                  <Layout>
+                    <ProfilePage />
                   </Layout>
                 </PrivateRoute>
               }

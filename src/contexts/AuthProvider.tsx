@@ -25,6 +25,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setProfile(data as DbProfile | null);
   };
 
+  const refreshProfile = async () => {
+    if (user) {
+      await loadProfile(user.id);
+    }
+  };
+
   // useEffect - при монтировании проверка сессии + подписка на изменения
   useEffect(() => {
     // Получаем текущию сессию если есть
@@ -91,6 +97,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     session,
     profile,
     loading,
+    refreshProfile,
     signUp,
     signIn,
     signOut,

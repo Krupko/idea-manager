@@ -2,6 +2,7 @@ import './UserMenu.scss';
 import { useAuth } from '@/hooks/useAuth';
 import { LogOut, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const UserMenu = () => {
   const { user, profile, signOut } = useAuth();
@@ -30,6 +31,8 @@ export const UserMenu = () => {
     };
   }, [isOpen]);
 
+  const navigate = useNavigate();
+
   const handleLogout = async () => {
     setIsOpen(false);
     await signOut();
@@ -54,7 +57,15 @@ export const UserMenu = () => {
 
       {isOpen && (
         <div className='user-menu__dropdown' role='menu'>
-          <button className='user-menu__item' type='button' role='menuitem'>
+          <button
+            className='user-menu__item'
+            type='button'
+            role='menuitem'
+            onClick={() => {
+              navigate('/profile');
+              setIsOpen(false);
+            }}
+          >
             <User size={16} />
             <span>Профиль</span>
           </button>

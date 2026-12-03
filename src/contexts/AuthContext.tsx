@@ -7,6 +7,7 @@ export interface AuthContextType {
   session: Session | null; // Текущая сессия (JWT)
   profile: DbProfile | null;
   loading: boolean; // Идет ли загрузка
+  refreshProfile: () => Promise<void>;
   signUp: (
     email: string,
     password: string
