@@ -8,12 +8,24 @@ export const UserMenu = () => {
   const { user, profile, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false); // Состояние меню, открыто ли...
   const menuRef = useRef<HTMLDivElement>(null);
+  const [avatarError, setAvatarError] = useState(false);
+  const [prevAvatarUrl, setPrevAvatar] = useState(profile?.avatar_url);
+  const [avatarTimestamp, setAvatarTimestamp] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (profile?.avatar_url !== prevAvatarUrl) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPrevAvatar(profile?.avatar_url);
+      setAvatarError(false);
+      setAvatarTimestamp(Date.now());
+    }
+  }, [profile?.avatar_url, prevAvatarUrl]);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      if (e.target && menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
@@ -40,6 +52,11 @@ export const UserMenu = () => {
 
   if (!user) return null;
 
+  const avatarSrc =
+    avatarError || !profile?.avatar_url
+      ? '/avatar.png'
+      : `${profile.avatar_url}${profile.avatar_url.includes('?') ? '&' : '?'}t=${avatarTimestamp}`;
+
   return (
     <div className='user-menu' ref={menuRef}>
       <button
@@ -51,7 +68,14 @@ export const UserMenu = () => {
       >
         <span className='user-menu__email'>{profile?.name || user.email}</span>
         <div className='user-menu__avatar'>
-          <img src={profile?.avatar_url || '/avatar.png'} alt='Аватар' width='35' height='35' />
+          <img
+            src={avatarSrc}
+            key={profile?.avatar_url}
+            alt='Аватар'
+            width={35}
+            height={35}
+            onError={() => setAvatarError(true)}
+          />
         </div>
       </button>
 

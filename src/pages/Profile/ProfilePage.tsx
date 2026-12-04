@@ -2,6 +2,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useState, useEffect, type SyntheticEvent } from 'react';
 import { supabase } from '@/lib/supabase';
 import './ProfilePage.scss';
+import { useNavigate } from 'react-router-dom';
 
 export const ProfilePage = () => {
   const { user, profile, refreshProfile } = useAuth();
@@ -9,6 +10,7 @@ export const ProfilePage = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const navigate = useNavigate();
 
   // Синхронизация с profile при загрузке
   useEffect(() => {
@@ -53,7 +55,13 @@ export const ProfilePage = () => {
 
         <form className='profile-form' onSubmit={handleSave}>
           <div className='profile-form__avatar-preview'>
-            {avatarUrl && <img src={avatarUrl} alt='avatar' />}
+            <img
+              src={avatarUrl || '/avatar.png'}
+              alt='avatar'
+              onError={(e) => {
+                e.currentTarget.src = '/avatar.png';
+              }}
+            />
           </div>
 
           <div className='profile-form__field'>
@@ -78,13 +86,16 @@ export const ProfilePage = () => {
             />
           </div>
 
-          {message && (
-            <div className={`profile-form__message profile-form__message--${message.type}`}>
-              {message.text}
-            </div>
-          )}
           <button className='profile-form__submit' type='submit' disabled={loading}>
             {loading ? 'Сохранение...' : 'Сохранить'}
+          </button>
+
+          <button className='profile-form__close' type='button' onClick={() => navigate(-1)}>
+            {message && (
+              <div className={`profile-form__message profile-form__message--${message.type}`}>
+                {message.text}
+              </div>
+            )}
           </button>
         </form>
       </div>

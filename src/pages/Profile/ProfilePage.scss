@@ -1,4 +1,5 @@
 .profile-page {
+  align-items: center;
   background: #1e1e1e;
   display: flex;
   height: 100%;
@@ -9,6 +10,7 @@
 .profile-card {
   background: #2a2a2a;
   border-radius: 12px;
+  height: 50%;
   max-width: 500px;
   padding: 32px;
   width: 100%;
@@ -17,6 +19,7 @@
     color: #fff;
     font-size: 24px;
     margin: 0 0 24px;
+    text-align: center;
   }
 }
 
@@ -91,6 +94,7 @@
     font-weight: 600;
     margin-top: 8px;
     padding: 12px;
+    transition: 0.5s;
 
     &:hover:not(:disabled) {
       background: #2563eb;
@@ -99,6 +103,16 @@
     &:disabled {
       cursor: not-allowed;
       opacity: 0.6;
+    }
+  }
+
+  &__close {
+    cursor: pointer;
+    transition: 0.5s;
+
+    &:hover {
+      background: rgb(16 185 129 / 10%);
+      border-radius: 6px;
     }
   }
 }
