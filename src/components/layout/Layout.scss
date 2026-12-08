@@ -18,6 +18,10 @@
   width: 100%;
 }
 
+.mobile-overlay {
+  display: none;
+}
+
 .main {
   @include flex-col;
 
@@ -27,4 +31,14 @@
   min-height: 0;
   overflow: hidden;
   width: 100%;
+}
+
+@media (width <= 768px) {
+  .mobile-overlay {
+    background: rgb(0 0 0 / 50%);
+    display: block;
+    inset: 0;
+    position: fixed;
+    z-index: 99;
+  }
 }

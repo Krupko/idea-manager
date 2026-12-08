@@ -6,11 +6,15 @@ import { Shape } from '@/components/ui/Icon/Shape';
 import { useSearchParams } from 'react-router-dom';
 import { UserMenu } from './userMenu/UserMenu';
 import type { ReactNode } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Menu as MenuIcon } from 'lucide-react';
 
 interface HeaderIcon {
   id: string;
   icon?: ReactNode;
+}
+
+interface HeaderProps {
+  onMenuClick: () => void;
 }
 
 const headerIcon: HeaderIcon[] = [
@@ -19,7 +23,7 @@ const headerIcon: HeaderIcon[] = [
   { id: 'codepen', icon: <Codepen /> },
 ];
 
-export const Header = () => {
+export const Header = ({ onMenuClick }: HeaderProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
   const { theme, toggleTheme } = useTheme();
@@ -36,6 +40,14 @@ export const Header = () => {
 
   return (
     <header className='header'>
+      <button
+        className='header__burger'
+        onClick={onMenuClick}
+        type='button'
+      >
+        <MenuIcon size={24} />
+      </button>
+
       <div className='search'>
         <input
           type='text'

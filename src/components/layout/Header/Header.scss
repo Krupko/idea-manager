@@ -79,6 +79,15 @@
   width: 35px;
 }
 
+.header__burger {
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  display: none;
+  padding: 8px;
+}
+
 @media (width <= 768px) {
   .header {
     padding: 0 10px;
@@ -96,5 +105,11 @@
 
   .header-icons {
     column-gap: 15px;
+  }
+
+  .header__burger {
+    align-items: center;
+    display: flex;
+    justify-content: center;
   }
 }
