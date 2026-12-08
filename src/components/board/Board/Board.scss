@@ -1,9 +1,11 @@
 @use '../../../scss/mixins-flex' as *;
 
 .board {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
-  padding-right: 60px;
+  padding-right: clamp(10px, -7.65px + 4.2vw, 60px);
 
   &__header {
     @include flex-sb-center;
@@ -11,10 +13,10 @@
 
   &__share-btn {
     align-items: center;
-    background: #3b82f6;
+    background: var(--color-primary);
     border: none;
     border-radius: 8px;
-    color: #fff;
+    color: var(--color-white);
     cursor: pointer;
     display: flex;
     font-size: 14px;
@@ -24,20 +26,33 @@
     transition: background 0.15s;
 
     &:hover {
-      background: #2563eb;
+      background: var(--color-primary-hover);
     }
   }
 }
 
 .board-columns {
+  @include flex-sb-start;
+
   column-gap: 20px;
   height: 100%;
-
+  overflow: auto hidden;
   padding: {
     bottom: 30px;
   }
 
-  @include flex-sb-start;
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 4px;
+  }
 }
 
 .add-button {
@@ -64,7 +79,7 @@
   }
 
   &:hover {
-    background: #374151;
+    background: var(--color-border);
   }
 
   &:focus {
@@ -73,7 +88,7 @@
 
   &:focus-visible {
     border: none;
-    outline: 2px solid #3b82f6; /* Синяя обводка только при навигации с клавиатуры */
+    outline: 2px solid var(--color-primary); /* Синяя обводка только при навигации с клавиатуры */
     outline-offset: 2px;
   }
 }

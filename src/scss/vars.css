@@ -4,14 +4,55 @@
   --font-rob: 'Roboto', sans-serif;
   --font-jan: 'JandaHappyDay';
 
-  /* color */
-  --color-white: #fff;
-  --color-bg-basic: #464646;
-  --color-bg-body: #1e2d37;
-  --color-bg-black: #313237;
-  --color-grei: #718797;
-  --color-blue: #2c92f0;
-
   /* border-radius */
   --radius5: 5px;
+  --radius8: 8px;
+  --radius12: 12px;
+
+  /* color */
+
+  /* === ТЕМНАЯ ТЕМА (по умолчанию) === */
+  --color-white: #fff;
+  --color-text: #e5e7eb; /* основной текст */
+  --color-bg-body: #1e2d37; /* фон за пределами .frame */
+  --color-bg-elevated: #1e1e1e; /* сайдбар, поля ввода */
+  --color-bg-black: #313237; /* колонки */
+  --color-bg-hover: #3a3a3a; /* ховер карточек */
+  --color-bg-surface: #2a2a2a; /* карточки, модалки */
+  --color-border: #374151; /* границы */
+  --color-bg-basic: #464646; /* фон доски */
+  --color-grei: #718797;
+  --color-text-muted: #9ca3af; /* второстепенный текст */
+  --color-text-disabled: #6b7280;
+  --color-border-hover: #6b7280;
+  --color-primary-hover: #2563eb;
+  --color-blue: #2c92f0;
+  --color-primary: #3b82f6; /* кнопки */
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+}
+
+[data-theme='light'] {
+  --color-bg-body: #6b7280;
+  --color-bg-basic: #e5e7eb;
+  --color-bg-surface: #9ca3af;
+  --color-bg-elevated: #f9fafb;
+  --color-bg-black: #f3f4f6;
+  --color-bg-hover: #f9fafb;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+
+  /* --color-text-disabled: #9ca3af; */
+
+  --color-border: #d1d5db;
+  --color-border-hover: #9ca3af;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-blue: #2563eb;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-white: #111827;
+  --color-grei: #4b5563;
 }

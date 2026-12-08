@@ -119,3 +119,9 @@
     weight: 600;
   }
 }
+
+@media (width <= 768px) {
+  .aside {
+    display: none;
+  }
+}

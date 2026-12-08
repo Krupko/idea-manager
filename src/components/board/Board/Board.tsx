@@ -355,11 +355,6 @@ export const Board = () => {
     return () => clearTimeout(timer);
   }, [justMovedTaskId]);
 
-  if (import.meta.env.DEV) {
-    // Удалить на продакшене
-    console.info('Текущая доска:', boardId);
-  }
-
   const handleDragStart = useCallback((taskId: string, columnId: string) => {
     setDraggedTaskId(taskId);
     setSourceColumnId(columnId);

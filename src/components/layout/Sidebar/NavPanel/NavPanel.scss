@@ -1,13 +1,13 @@
 .nav-panel {
-  // background: #1e1e1e;
-  border-right: 1px solid #374151;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: 16px;
 
   &__logo {
-    color: #fff;
+    color: var(--color-text);
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 24px;
@@ -15,14 +15,14 @@
 
   &__loading,
   &__error {
-    color: #9ca3af;
+    color: var(--color-text-muted);
     font-size: 14px;
     padding: 20px 0;
     text-align: center;
   }
 
   &__error {
-    color: #ef4444;
+    color: var(--color-danger);
   }
 
   &__list {
@@ -36,7 +36,7 @@
     background: transparent;
     border: none;
     border-radius: 8px;
-    color: #9ca3af;
+    color: var(--color-text-muted);
     cursor: pointer;
     display: flex;
     gap: 12px;
@@ -45,18 +45,18 @@
     transition: all 0.15s;
 
     &:hover {
-      background: #374151;
-      color: #fff;
+      background: var(--color-border);
+      color: var(--color-text);
     }
 
     &--add {
-      border: 1px dashed #374151;
-      color: #6b7280;
+      border: 1px dashed var(--color-border);
+      color: var(--color-text-disabled);
       margin-top: 8px;
 
       &:hover {
-        border-color: #6b7280;
-        color: #9ca3af;
+        border-color: var(--color-border-hover);
+        color: var(--color-text-muted);
       }
     }
   }
@@ -72,13 +72,13 @@
   }
 
   &__title {
-    color: #e5e7eb;
+    color: var(--color-text);
     font-size: 14px;
     font-weight: 500;
   }
 
   &__description {
-    color: #6b7280;
+    color: var(--color-text-disabled);
     font-size: 12px;
   }
 
@@ -90,7 +90,7 @@
     position: relative;
 
     &:hover {
-      background: #374151;
+      background: var(--color-border);
 
       .nav-panel__menu-btn {
         opacity: 1; // Показываем кнопку меню при наведении
@@ -110,7 +110,7 @@
     background: transparent;
     border: none;
     border-radius: 4px;
-    color: #9ca3af;
+    color: var(--color-text-muted);
     cursor: pointer;
     display: flex;
     height: 24px;
@@ -121,8 +121,8 @@
     width: 24px;
 
     &:hover {
-      background: #4b5563;
-      color: #fff;
+      background: var(--color-border-hover);
+      color: var(--color-text);
     }
   }
 
@@ -132,8 +132,8 @@
 
   // ← ДОБАВЛЕНО: выпадающее меню
   &__dropdown {
-    background: #1e1e1e;
-    border: 1px solid #374151;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     box-shadow: 0 10px 20px rgb(0 0 0 / 50%);
     min-width: 160px;
@@ -149,7 +149,7 @@
     background: transparent;
     border: none;
     border-radius: 4px;
-    color: #e5e7eb;
+    color: var(--color-text);
     cursor: pointer;
     display: flex;
     font-size: 13px;
@@ -159,12 +159,12 @@
     width: 100%;
 
     &:hover {
-      background: #374151;
+      background: var(--color-border);
     }
 
     &--danger:hover {
       background: rgb(239 68 68 / 15%);
-      color: #ef4444;
+      color: var(--color-danger);
     }
   }
 }

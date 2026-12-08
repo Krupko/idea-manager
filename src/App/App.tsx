@@ -6,6 +6,7 @@ import { AuthProvider } from '@/contexts/AuthProvider';
 import { PrivateRoute } from '@/routes/PrivateRoute';
 import { RootRedirect } from '@/components/RootRedirect/RootRedirect';
 import { Skeleton } from '@/components/ui/Skeleton/Skeleton';
+import { ThemeProvider } from '@/contexts/ThemeProvider';
 
 const LoginPage = lazy(() =>
   import('@/pages/Auth/LoginPage').then((m) => ({ default: m.LoginPage }))
@@ -25,60 +26,86 @@ const ProfilePage = lazy(() =>
 
 const PageLoader = () => (
   <div style={{ padding: '40px', height: '100vh', background: '#1e1e1e' }}>
-    <Skeleton width={200} height={40} style={{ marginBottom: '20px' }} />
-    <Skeleton width='100%' height={200} />
+    <Skeleton
+      width={200}
+      height={40}
+      style={{ marginBottom: '20px' }}
+    />
+    <Skeleton
+      width='100%'
+      height={200}
+    />
   </div>
 );
 
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            {/*Публичныу роуты*/}
-            <Route path='/login' element={<LoginPage />} />
-            <Route path='/register' element={<RegisterPage />} />
-            <Route path='/check-email' element={<CheckEmailPage />} />
+      <ThemeProvider>
+        <AuthProvider>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              {/*Публичныу роуты*/}
+              <Route
+                path='/login'
+                element={<LoginPage />}
+              />
+              <Route
+                path='/register'
+                element={<RegisterPage />}
+              />
+              <Route
+                path='/check-email'
+                element={<CheckEmailPage />}
+              />
 
-            {/* Защищенные роут */}
-            <Route
-              path='/'
-              element={
-                <PrivateRoute>
-                  <Layout>
-                    <RootRedirect />
-                  </Layout>
-                </PrivateRoute>
-              }
-            />
+              {/* Защищенные роут */}
+              <Route
+                path='/'
+                element={
+                  <PrivateRoute>
+                    <Layout>
+                      <RootRedirect />
+                    </Layout>
+                  </PrivateRoute>
+                }
+              />
 
-            <Route
-              path='/board/:boardId'
-              element={
-                <PrivateRoute>
-                  <Layout>
-                    <Board />
-                  </Layout>
-                </PrivateRoute>
-              }
-            />
+              <Route
+                path='/board/:boardId'
+                element={
+                  <PrivateRoute>
+                    <Layout>
+                      <Board />
+                    </Layout>
+                  </PrivateRoute>
+                }
+              />
 
-            <Route
-              path='/profile'
-              element={
-                <PrivateRoute>
-                  <Layout>
-                    <ProfilePage />
-                  </Layout>
-                </PrivateRoute>
-              }
-            />
+              <Route
+                path='/profile'
+                element={
+                  <PrivateRoute>
+                    <Layout>
+                      <ProfilePage />
+                    </Layout>
+                  </PrivateRoute>
+                }
+              />
 
-            <Route path='*' element={<Navigate to='/' replace />} />
-          </Routes>
-        </Suspense>
-      </AuthProvider>
+              <Route
+                path='*'
+                element={
+                  <Navigate
+                    to='/'
+                    replace
+                  />
+                }
+              />
+            </Routes>
+          </Suspense>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

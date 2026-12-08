@@ -60,18 +60,19 @@
     transition: background 0.15s;
 
     &--cancel {
-      background: transparent;
-      color: #9ca3af;
+      background: #3b82f6;
+      color: #fff;
+      transition: 0.5s;
 
       &:hover {
         background: #374151;
-        color: #fff;
       }
     }
 
     &--submit {
       background: #3b82f6;
       color: #fff;
+      transition: 0.5s;
 
       &:hover:not(:disabled) {
         background: #2563eb;

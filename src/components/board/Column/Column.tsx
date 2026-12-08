@@ -84,7 +84,10 @@ export const ColumnComponent = ({
         <h3>{column.title}</h3>
 
         {canEdit && (
-          <div className='column-menu-wrapper' ref={menuRef}>
+          <div
+            className='column-menu-wrapper'
+            ref={menuRef}
+          >
             <button
               className='column-button'
               type='button'
@@ -152,7 +155,11 @@ export const ColumnComponent = ({
       </div>
 
       {canEdit && (
-        <button className='column-add' type='button' onClick={() => onAddTask(column.id)}>
+        <button
+          className='column-add'
+          type='button'
+          onClick={() => onAddTask(column.id)}
+        >
           <Plus size={20} />
           <span>Добавить задачу</span>
         </button>

@@ -1,10 +1,12 @@
 import './Header.scss';
 import { Codepen } from '@/components/ui/Icon/Codepen';
 import { Github } from '@/components/ui/Icon/Github';
+import { useTheme } from '@/hooks/useTheme';
 import { Shape } from '@/components/ui/Icon/Shape';
 import { useSearchParams } from 'react-router-dom';
 import { UserMenu } from './userMenu/UserMenu';
 import type { ReactNode } from 'react';
+import { Sun, Moon } from 'lucide-react';
 
 interface HeaderIcon {
   id: string;
@@ -20,6 +22,7 @@ const headerIcon: HeaderIcon[] = [
 export const Header = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
+  const { theme, toggleTheme } = useTheme();
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -34,13 +37,30 @@ export const Header = () => {
   return (
     <header className='header'>
       <div className='search'>
-        <input type='text' placeholder='Search' value={searchQuery} onChange={handleSearchChange} />
+        <input
+          type='text'
+          placeholder='Search'
+          value={searchQuery}
+          onChange={handleSearchChange}
+        />
       </div>
 
       <div className='header-wrap-icons'>
         <div className='header-icons'>
+          <button
+            onClick={toggleTheme}
+            type='button'
+            aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить темную тему'}
+            title={theme === 'dark' ? 'Светлая тема' : 'Темная тема'}
+          >
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
           {headerIcon.map((item) => (
-            <button key={item.id} type='button' aria-label={item.id}>
+            <button
+              key={item.id}
+              type='button'
+              aria-label={item.id}
+            >
               {item.icon}
             </button>
           ))}

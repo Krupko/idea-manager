@@ -1,18 +1,20 @@
 @use '../../scss/mixins-flex' as *;
 
 .frame {
+  // justify-content: flex-start;
   align-items: stretch;
   background-color: var(--color-bg-basic);
   display: flex;
-  height: 1160px;
-  justify-content: flex-start;
-  width: 1600px;
+  height: 100vh;
+  overflow: hidden;
+  width: 100%;
 }
 
 .content {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -20,7 +22,9 @@
   @include flex-col;
 
   background-color: var(--color-bg-basic);
+  flex: 1;
   height: 100%;
+  min-height: 0;
   overflow: hidden;
   width: 100%;
 }

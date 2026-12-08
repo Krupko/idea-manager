@@ -1,14 +1,22 @@
 /* ? ======= SETTINGS STYLE PROGECT START======= */
 html {
   box-sizing: border-box;
+  height: 100%;
 }
 
 body {
-  align-items: center;
+  // align-items: center;
+  // display: flex;
+  // justify-content: center;
   background-color: var(--color-bg-body);
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
   display: flex;
-  height: 100vh;
-  justify-content: center;
+  flex: direction column;
+  min-height: 100vh;
 }
 
 *,
