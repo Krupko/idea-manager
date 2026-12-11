@@ -1,9 +1,9 @@
-import { differenceInDays, parseISO, format } from 'date-fns';
+import { differenceInCalendarDays, parseISO, format } from 'date-fns';
 
 export type DeadlineStatus = 'safe' | 'warning' | 'danger' | 'overdue';
 
 export const getDeadlineStatus = (deadline: string): DeadlineStatus => {
-  const daysLeft = differenceInDays(parseISO(deadline), new Date());
+  const daysLeft = differenceInCalendarDays(parseISO(deadline), new Date());
 
   if (daysLeft < 0) return 'overdue';
   if (daysLeft <= 1) return 'danger';
@@ -12,7 +12,7 @@ export const getDeadlineStatus = (deadline: string): DeadlineStatus => {
 };
 
 export const getDeadlineLabel = (deadline: string): string => {
-  const daysLeft = differenceInDays(parseISO(deadline), new Date());
+  const daysLeft = differenceInCalendarDays(parseISO(deadline), new Date());
 
   if (daysLeft < 0) return `Просрочено на ${Math.abs(daysLeft)} дн.`;
   if (daysLeft === 0) return 'Сегодня!';

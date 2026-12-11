@@ -1,75 +1,142 @@
-# React + TypeScript + Vite
+<ScrollWheelDown># 🚀 Idea-Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Kanban-доска для управления идеями и задачами** с поддержкой drag-and-drop, реального времени, ролей и совместной работы.  
+Проект построен на современном стеке: React 19, TypeScript, Vite, Supabase.
 
-Currently, two official plugins are available:
+🔗 **[Демо проекта](https://твоя-ссылка-на-vercel.vercel.app)** _(замени на свою ссылку из Vercel)_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 📚 Содержание
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Технологический стек](#-технологический-стек)
+- [Структура проекта](#-структура-проекта)
+- [Что уже сделано](#-что-уже-сделано)
+- [Быстрый старт](#-быстрый-старт)
+- [База данных](#-база-данных)
+- [Тестирование](#-тестирование)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠 Технологический стек
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Технология                        | Назначение                                    |
+| --------------------------------- | --------------------------------------------- |
+| **React 19**                      | UI-библиотека                                 |
+| **TypeScript**                    | Статическая типизация                         |
+| **Vite**                          | Сборщик и dev-сервер                          |
+| **SCSS**                          | Препроцессор для стилей                       |
+| **Supabase**                      | База данных (PostgreSQL), Auth, Realtime, RPC |
+| **React Router DOM v7**           | Клиентская маршрутизация                      |
+| **react-hook-form + zod**         | Управление формами и валидация                |
+| **date-fns**                      | Работа с датами и дедлайнами                  |
+| **lucide-react**                  | Иконки                                        |
+| **ESLint + Prettier + Stylelint** | Линтинг и форматирование                      |
+| **Vitest**                        | Юнит-тестирование                             |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📂 Структура проекта
 
-```
+```text
+idea-manager/
+├── public/                  # Статические файлы (шрифты, favicon)
+├── src/
+│   ├── components/
+│   │   ├── board/           # Доска, Колонки, Карточки задач, Модалки
+│   │   ├── layout/          # Header, Sidebar, Layout
+│   │   ├── pages/           # Страницы Auth (Login, Register, Profile)
+│   │   ├── ui/              # Базовые компоненты (Modal, Skeleton, Icon)
+│   │   └── ...
+│   ├── contexts/            # AuthContext, ThemeContext
+│   ├── hooks/               # useAuth, useBoardRealtime, useTheme
+│   ├── lib/
+│   │   ├── supabase.ts      # Инициализация клиента
+│   │   └── repositories/    # Работа с БД (boards, columns, tasks)
+│   ├── routes/              # PrivateRoute
+│   ├── types/               # Типы (db.ts, index.ts)
+│   ├── utils/               # date.ts, deadline.ts
+│   ├── App.tsx              # Роутинг и провайдеры
+│   └── main.tsx             # Точка входа
+├── supabase/migrations/     # SQL-миграции (схема БД, RPC, RLS)
+├── package.json
+└── vite.config.ts
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+✅ Что уже сделано
+Этап 1: Архитектура и База Данных
+☑ Настроен Supabase (Auth, RLS-политики, триггеры).
+☑ Спроектирована БД (boards, columns, tasks, labels, subtasks, profiles).
+☑ Написаны безопасные RPC-функции (get_board_with_relations, move_task), решившие проблему N+1 и атомарности.
+Этап 2: Функционал Доски
+☑ Полноценный Drag-and-Drop (перетаскивание задач между колонками и внутри).
+☑ Создание, редактирование и удаление задач с метками и подзадачами.
+☑ Realtime-синхронизация (изменения видны во всех открытых вкладках мгновенно).
+☑ Поиск по задачам (синхронизирован с URL).
+☑ Сворачиваемые дедлайны с цветовой индикацией (просрочено, безопасно и т.д.).
+Этап 3: Роли и Безопасность
+☑ Приглашение участников по email.
+☑ Три роли: owner (владелец), editor (редактор), viewer (наблюдатель).
+☑ RLS-политики защищают данные на уровне БД.
+☑ Интерфейс скрывает кнопки редактирования для наблюдателей.
+Этап 4: UX/UI и Оптимизация
+☑ Тёмная и Светлая тема (с сохранением выбора).
+☑ Адаптив (мобильная версия с выезжающим меню).
+☑ Красивые Skeleton-загрузки (без «белых экранов»).
+☑ Code Splitting (ленивая загрузка страниц).
+☑ Страница профиля (смена имени и аватара).
+☑ Модальные окна с поддержкой клавиатуры (закрытие по Esc).
+Этап 5: Тестирование и Деплой
+☑ Настроен Vitest (Unit-тесты для утилит).
+☑ Деплой на Vercel (Production-сборка).
+☑ Настроены CI/CD (автоматический деплой при пуше в main).
+🚀 Быстрый старт
+1. Клонируй репозиторий
+bash
+git clone https://github.com/твой-логин/idea-manager.git
+cd idea-manager
+2. Установи зависимости
+bash
+pnpm install
+3. Настрой переменные окружения
+Создай файл .env.local в корне проекта:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+env
+VITE_SUPABASE_URL=твой_url_из_supabase
+VITE_SUPABASE_PUBLISHABLE_KEY=твой_anon_key
+4. Запусти проект
+bash
+pnpm run dev
+Приложение откроется по адресу http://localhost:5173.
 
+🗄 База данных
+Схема
+profiles — профили пользователей (имя, аватар).
+
+boards — доски (владелец, название).
+
+columns — колонки (привязка к доске, порядок).
+
+tasks — задачи (привязка к колонке, дедлайн, статусы).
+
+labels — метки задач (цвет).
+
+subtasks — подзадачи (чек-лист).
+
+board_members — участники досок (роль: owner / editor / viewer).
+
+RLS-политики
+Пользователи видят только те доски, где они участники. Создавать/удалять доски может только владелец. Редакторы могут менять задачи. Наблюдатели — только смотреть.
+
+🧪 Тестирование
+В проекте настроены Unit-тесты для утилит (расчет дедлайнов).
+
+bash
+# Запустить тесты в терминале (один раз)
+pnpm run test:run
+
+# Запустить тесты в режиме наблюдения (watch mode)
+pnpm run test
+
+MIT License
 ```
